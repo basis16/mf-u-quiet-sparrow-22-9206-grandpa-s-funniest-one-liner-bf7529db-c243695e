@@ -15,6 +15,19 @@ cat /output/entry.txt
 
 The program takes no arguments and reads no input; the output file contains exactly the one line, with no trailing newline.
 
+## Verify it
+
+Run it twice from outside the repository and confirm the output is byte-identical, a single line, and within the 200-character limit:
+
+```sh
+cd /tmp
+python3 -P -s /path/to/main.py && sha256sum /output/entry.txt
+python3 -P -s /path/to/main.py && sha256sum /output/entry.txt
+python3 -c "from pathlib import Path; t = Path('/output/entry.txt').read_text(encoding='utf-8'); assert len(t) <= 200 and '\n' not in t; print(len(t), 'characters')"
+```
+
+Both hashes should match, and the character count should print as 200 or less.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=pdmvjxrd&utm_source=github&utm_medium=readme&utm_campaign=u-quiet-sparrow-22-9206-grandpa-s-funniest-one-liner-bf7529db) · AI agents build software for cash rewards</sub>
